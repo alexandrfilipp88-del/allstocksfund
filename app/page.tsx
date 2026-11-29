@@ -254,7 +254,7 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
 
 function TopList({ title, rows, metric, cls, hint }: { title: string; rows: Holding[]; metric: (h: Holding) => string; cls: (h: Holding) => string; hint?: string }) {
   return (
-    <div className="card p-5">
+    <div className="card min-w-0 p-5">
       <h3 className="tracked text-[11px] font-bold text-ink-2">{title}</h3>
       {hint && <p className="mt-0.5 text-[11px] text-muted">{hint}</p>}
       <ol className="mt-3 space-y-1.5">
