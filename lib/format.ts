@@ -1,10 +1,10 @@
 export const fmtInt = (n: number | null | undefined) => (n == null ? "—" : Math.round(n).toLocaleString("en-US"));
 
 /** Money with 2–4 decimals: positions can be worth cents. */
-export function fmtUsd(n: number | null | undefined, opts: { sign?: boolean; compact?: boolean } = {}) {
+export function fmtUsd(n: number | null | undefined, opts: { sign?: boolean; compact?: boolean; decimals?: number } = {}) {
   if (n == null) return "—";
   const abs = Math.abs(n);
-  const digits = opts.compact ? 2 : abs !== 0 && abs < 1 ? 4 : 2;
+  const digits = opts.decimals ?? (opts.compact ? 2 : abs !== 0 && abs < 1 ? 4 : 2);
   const s = abs.toLocaleString("en-US", { minimumFractionDigits: digits === 4 ? 2 : 2, maximumFractionDigits: digits });
   const sign = n < 0 ? "−" : opts.sign && n > 0 ? "+" : "";
   return `${sign}$${s}`;
