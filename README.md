@@ -68,6 +68,7 @@ npm run dev        # http://localhost:3000
 - `/data/portfolio.json`: totals and every holding
 - `/data/holdings.csv`: the same holdings as CSV
 - `/data/history.json`: daily snapshots and milestones
+- `/data/world-tickers.txt`: built from `data/world-tickers.txt` for the Stocks to buy grid; current holdings are excluded automatically
 
 ---
 

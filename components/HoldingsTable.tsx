@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Holding, Portfolio } from "@/lib/data";
 import { fmtUsd, fmtPct, fmtQty, fmtPrice, fmtInt, fmtDate, pnlClass } from "@/lib/format";
+import { StocksToBuy } from "@/components/StocksToBuy";
 
 type Key = keyof Holding;
 type Col = { key: Key; label: string; w: number; align?: "right"; render: (h: Holding) => React.ReactNode; cls?: (h: Holding) => string };
@@ -82,6 +83,7 @@ export function HoldingsTable({ version = "" }: { version?: string }) {
   }, [data, q, country, exchange, sector, pl, divOnly, sort]);
 
   const virt = useVirtualizer({ count: rows.length, getScrollElement: () => scrollRef.current, estimateSize: () => ROW_H, overscan: 12 });
+  const heldTickers = useMemo(() => (data?.holdings ?? []).map((h) => h.ticker), [data]);
 
   const sums = useMemo(() => {
     const s = { invested: 0, mv: 0, pnl: 0, div: 0 };
@@ -217,6 +219,7 @@ export function HoldingsTable({ version = "" }: { version?: string }) {
         </div>
       </div>
       <p className="mt-2 text-xs text-muted">Tap a row for details. On phones, scroll sideways for more columns. Prices are delayed; “—” means no price was found.</p>
+      <StocksToBuy heldTickers={heldTickers} holdingsLoaded={data !== null} version={version} />
 
       {open && <Drawer h={open} onClose={() => setOpen(null)} />}
     </div>
