@@ -20,12 +20,6 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f5f3ee", width: "device-width", initialScale: 1 };
 
-const nav = [
-  { href: "/#dashboard", label: "Dashboard" },
-  { href: "/#about", label: "About" },
-  { href: "/#holdings", label: "Holdings" },
-];
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" style={{ scrollBehavior: "smooth" }} className={`${montserrat.variable} ${spaceMono.variable}`}>
@@ -38,13 +32,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 All Stocks <span className="text-clover">Fund</span>
               </span>
             </Link>
-            <nav className="flex items-center gap-0.5 text-sm font-semibold sm:gap-1">
-              {nav.map((n) => (
-                <Link key={n.href} href={n.href} className="rounded-lg px-2.5 py-1.5 text-ink-2 hover:bg-ice hover:text-ink sm:px-3">
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
           </div>
         </header>
 
@@ -64,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </p>
             </div>
             <div className="flex flex-wrap items-start gap-2 text-sm font-semibold sm:justify-end">
-              <a className="rounded-lg border border-line bg-card px-3 py-1.5 hover:border-clover" href="https://www.youtube.com/results?search_query=All+Stocks+Fund" target="_blank" rel="noreferrer">
+              <a className="rounded-lg border border-line bg-card px-3 py-1.5 hover:border-clover" href="https://www.youtube.com/@allstocksfund" target="_blank" rel="noreferrer">
                 YouTube
               </a>
               <a className="rounded-lg border border-line bg-card px-3 py-1.5 hover:border-clover" href="https://t.me/allstocksfund" target="_blank" rel="noreferrer">
