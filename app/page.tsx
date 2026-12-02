@@ -29,6 +29,7 @@ export default function Home() {
   const byPct = [...priced].sort((a, b) => (b.unrealized_pct ?? 0) - (a.unrealized_pct ?? 0));
   const byValue = [...priced].sort((a, b) => (b.market_value ?? 0) - (a.market_value ?? 0));
   const yielders = [...p.holdings].filter((h) => (h.div_yield_pct ?? 0) > 0).sort((a, b) => (b.div_yield_pct ?? 0) - (a.div_yield_pct ?? 0)).slice(0, 10);
+  const dividendPayers = [...p.holdings].filter((h) => h.net_dividends > 0).sort((a, b) => b.net_dividends - a.net_dividends).slice(0, 10);
 
   // companies held over time, from the first-bought date of each current holding (IBKR trades)
   const dated = p.holdings.filter((h) => h.first_bought).map((h) => h.first_bought as string).sort();
@@ -212,6 +213,7 @@ export default function Home() {
           <TopList title="Top gainers" rows={byPct.slice(0, 10)} metric={(h) => fmtPct(h.unrealized_pct, { sign: true })} cls={(h) => pnlClass(h.unrealized_pct)} />
           <TopList title="Top losers" rows={byPct.slice(-10).reverse()} metric={(h) => fmtPct(h.unrealized_pct, { sign: true })} cls={(h) => pnlClass(h.unrealized_pct)} />
           <TopList title="Top dividend yield" rows={yielders} metric={(h) => fmtPct(h.div_yield_pct)} cls={() => "text-gold"} hint="Net dividends ÷ invested" />
+          <TopList title="Top dividend payers" rows={dividendPayers} metric={(h) => fmtUsd(h.net_dividends)} cls={() => "text-gold"} hint="Net dividends paid to date" />
           <TopList title="Largest positions" rows={byValue.slice(0, 10)} metric={(h) => fmtUsd(h.market_value)} cls={() => "text-ink"} />
           <TopList title="Smallest positions" rows={byValue.slice(-10).reverse()} metric={(h) => fmtUsd(h.market_value)} cls={() => "text-ink"} />
         </div>
