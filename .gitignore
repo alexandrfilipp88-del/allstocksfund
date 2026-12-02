@@ -22,3 +22,6 @@ asf portfolio.xlsx
 .DS_Store
 Thumbs.db
 .claude/
+
+# local reference list of all world stocks (not published)
+world-stocks/
