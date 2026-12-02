@@ -71,7 +71,7 @@ export function StocksToBuy({
         <h2 id="stocks-to-buy-title" className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Stocks to buy <span className="text-clover">{universe && holdingsLoaded ? fmtInt(available.length) : "…"}</span>
         </h2>
-        <p className="mt-2 max-w-3xl text-sm text-ink-2">Tickers from the world list, excluding companies already in portfolio.</p>
+        <p className="mt-2 max-w-3xl text-sm text-ink-2">Worldwide stock tickers, excluding companies already in portfolio.</p>
       </div>
 
       {error ? (
