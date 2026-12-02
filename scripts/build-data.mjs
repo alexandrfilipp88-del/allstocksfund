@@ -34,6 +34,7 @@ fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
 fs.writeFileSync(path.join(PUBLIC_DATA_DIR, "portfolio.json"), JSON.stringify(portfolio));
 fs.writeFileSync(path.join(PUBLIC_DATA_DIR, "history.json"), JSON.stringify(fullHistory));
 fs.writeFileSync(path.join(PUBLIC_DATA_DIR, "holdings.csv"), toCsv(portfolio.holdings));
+fs.copyFileSync(path.join(DATA_DIR, "world-tickers.txt"), path.join(PUBLIC_DATA_DIR, "world-tickers.txt"));
 
 const missing = portfolio.holdings.filter((h) => h.price === null).map((h) => h.ticker);
 console.log(`[data] ${raw.file}: ${t.companies} companies, ${t.priced_count} priced, invested $${t.invested_usd}, value $${t.market_value_usd}`);
