@@ -5,6 +5,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { fmtInt } from "@/lib/format";
 
 const ROW_H = 36;
+const COLUMNS = 8;
 
 function normalizeTicker(ticker: string) {
   return ticker.trim().toUpperCase().replace(/\s+/g, ".");
@@ -21,7 +22,6 @@ export function StocksToBuy({
 }) {
   const [universe, setUniverse] = useState<string[] | null>(null);
   const [error, setError] = useState(false);
-  const [columns, setColumns] = useState(4);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,16 +46,6 @@ export function StocksToBuy({
     };
   }, [version]);
 
-  useEffect(() => {
-    const element = scrollRef.current;
-    if (!element) return;
-    const updateColumns = () => setColumns(Math.max(3, Math.floor(element.clientWidth / 112)));
-    const observer = new ResizeObserver(updateColumns);
-    observer.observe(element);
-    updateColumns();
-    return () => observer.disconnect();
-  }, []);
-
   const available = useMemo(() => {
     if (!universe || !holdingsLoaded) return [];
     const held = new Set(heldTickers.map(normalizeTicker));
@@ -64,9 +54,9 @@ export function StocksToBuy({
 
   const rows = useMemo(() => {
     const grouped: string[][] = [];
-    for (let i = 0; i < available.length; i += columns) grouped.push(available.slice(i, i + columns));
+    for (let i = 0; i < available.length; i += COLUMNS) grouped.push(available.slice(i, i + COLUMNS));
     return grouped;
-  }, [available, columns]);
+  }, [available]);
 
   const virtualizer = useVirtualizer({
     count: rows.length,
@@ -97,7 +87,7 @@ export function StocksToBuy({
                 role="presentation"
                 className="absolute left-0 grid w-full border-b border-line/60"
                 style={{
-                  gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))`,
                   height: ROW_H,
                   transform: `translateY(${row.start}px)`,
                 }}
@@ -106,9 +96,9 @@ export function StocksToBuy({
                   <div
                     key={ticker}
                     role="listitem"
-                    className="num flex items-center justify-center truncate border-r border-line/60 px-2 font-mono text-xs font-semibold text-ink"
+                    className="num flex min-w-0 items-center justify-center border-r border-line/60 px-1 text-center font-mono text-[9px] leading-3 font-semibold text-ink sm:text-[10px] sm:leading-4 lg:text-xs"
                   >
-                    {ticker}
+                    <span className="break-all">{ticker}</span>
                   </div>
                 ))}
               </div>
