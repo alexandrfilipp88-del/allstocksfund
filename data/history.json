@@ -78,5 +78,14 @@
     "pnl": 162.3,
     "dividends": 40.67,
     "source": "ibkr"
+  },
+  {
+    "date": "2026-12-06",
+    "companies": 4787,
+    "invested": 3061.14,
+    "value": 3219.8,
+    "pnl": 158.66,
+    "dividends": 40.61,
+    "source": "ibkr"
   }
 ]
